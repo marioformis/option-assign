@@ -54,8 +54,8 @@
   </div>
   <div class="key-inputs">
     <div class="field ticker-field"><label for="ticker">Ticker</label><input id="ticker" type="text" autocomplete="off" spellcheck="false" autocapitalize="characters" enterkeyhint="go" placeholder="Enter Ticker Symbol"></div>
-    <div class="field chain-only"><label for="expiry">Expiration</label><select id="expiry" disabled><option value="">—</option></select></div>
-    <div class="field manual-only"><label for="expirationDate">Expiration <span class="unit" id="daysLabel"></span></label><input id="expirationDate" type="date" autocomplete="off"></div>
+    <div class="field chain-only"><label for="expiry">Expiration <span class="unit days-left"></span></label><select id="expiry" disabled><option value="">—</option></select></div>
+    <div class="field manual-only"><label for="expirationDate">Expiration <span class="unit days-left"></span></label><div class="date-picker"><span class="date-text" data-placeholder="Select" aria-hidden="true"></span><input id="expirationDate" type="date" autocomplete="off"></div></div>
     <div class="field chain-only"><label for="strikeChoice">Strike</label><select id="strikeChoice" disabled><option value="">—</option></select></div>
     <div class="field manual-only"><label for="strike">Strike</label><input id="strike" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
   </div>
@@ -68,7 +68,7 @@
       <div class="field"><label for="contracts">Number of Contracts</label><input id="contracts" type="number" step="1" min="1" inputmode="numeric" autocomplete="off" value="1"></div>
       <div class="field"><label for="creditReceived">Sold At</label><input id="creditReceived" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Optional"></div>
       <div class="field"><label for="dividendAmount">Dividend <span class="unit">per share</span></label><input id="dividendAmount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Optional"></div>
-      <div class="field"><label for="exDividendDate">Ex-Dividend Date</label><input id="exDividendDate" type="date" autocomplete="off"></div>
+      <div class="field"><label for="exDividendDate">Ex-Dividend Date</label><div class="date-picker"><span class="date-text optional" data-placeholder="Optional" aria-hidden="true"></span><input id="exDividendDate" type="date" autocomplete="off"></div></div>
       <div class="field"><label for="riskFreeRate">Risk-Free Rate <span class="unit">% annual</span></label><input id="riskFreeRate" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="4.5"></div>
     </div>
   </details>

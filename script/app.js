@@ -282,6 +282,37 @@ function applyChainContract() {
   recalculate();
 }
 
+/* Each date field shows its value as the expiration dropdown would, and both
+   expiration labels show the time left, so manual entry reads like a loaded chain.
+   Runs on every recalculation, which also covers values set or cleared by code. */
+function paintDates(days) {
+  document.querySelectorAll(".date-picker input").forEach(function (input) {
+    input.previousElementSibling.textContent = input.value ? readableDate(input.value) : "";
+  });
+  document.querySelectorAll(".days-left").forEach(function (label) {
+    label.textContent = timeLeftLabel(days);
+  });
+}
+
+/* The date input is invisible over its display, so a click anywhere on the box,
+   or Enter or Space from the keyboard, opens the picker rather than focusing one
+   hidden segment of the date. Browsers without showPicker open it on their own. */
+document.querySelectorAll(".date-picker input").forEach(function (input) {
+  function openPicker() {
+    try {
+      input.showPicker();
+    } catch (error) {
+      /* unsupported, or already open */
+    }
+  }
+  input.addEventListener("click", openPicker);
+  input.addEventListener("keydown", function (event) {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    openPicker();
+  });
+});
+
 function contractChosen() {
   return tickerSymbol() !== "" && (manualEntry || el("strikeChoice").value !== "");
 }
@@ -497,6 +528,7 @@ function recalculate() {
   const alerts = [];
 
   el("submit").disabled = !contractChosen();
+  paintDates(days);
   const step = pendingStep();
   if (step) {
     el("prompt").textContent = step;
@@ -514,7 +546,6 @@ function recalculate() {
     "invalid",
     el("expirationDate").value !== "" && !(days > 0),
   );
-  el("daysLabel").textContent = timeLeftLabel(days);
   if (!(spot > 0 && strike > 0 && days > 0 && mark > 0)) {
     el("prompt").textContent = "Enter the expiration, strike, stock price and mark.";
     clearReadouts("Enter stock price, strike, a future expiration date and mark.");

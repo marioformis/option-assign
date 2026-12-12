@@ -169,14 +169,14 @@ body.about{max-width:760px}
 .field.highlight label{color:var(--accent-text)}
 /* One fixed height for every control: browsers size a select, a date input and a
    text input differently from the same padding, so padding alone can't match them. */
-input,select{
+input,select,.date-text{
   width:100%; height:44px; background:var(--surface-sunken); border:1px solid var(--rule); color:var(--text);
   font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:16px; font-weight:500; line-height:20px;
   padding:11px; border-radius:9px; outline:none; transition:border-color .12s ease;
 }
 input:focus,select:focus{border-color:var(--accent-text)}
 /* Selects draw their own chevron so they look the same in every browser. */
-select{
+select,.date-text{
   appearance:none; -webkit-appearance:none; font-family:var(--sans); cursor:pointer;
   padding-right:32px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   background-image:linear-gradient(45deg,transparent 50%,var(--text-soft) 50%),linear-gradient(135deg,var(--text-soft) 50%,transparent 50%);
@@ -186,6 +186,22 @@ select{
 /* Dims the text rather than the whole control, so a disabled select keeps the
    same outline and apparent size as the inputs beside it. */
 select:disabled{color:var(--text-faint); cursor:default}
+
+/* A date is shown the way the expiration dropdown shows one ("Jan 15, 2027",
+   sans, chevron), so manual entry matches a loaded chain. The native date input
+   lies invisibly on top to open the system picker. Each browser draws that input
+   differently, and iOS Safari widens and heightens it once a date is chosen, so
+   it is pinned to the box and clipped rather than left to size the layout. */
+.date-picker{position:relative; overflow:hidden; border-radius:9px}
+.date-text{display:block}
+.date-text:empty::before{content:attr(data-placeholder)}
+.date-text.optional:empty::before{color:var(--text-faint)}
+.date-picker input{
+  position:absolute; inset:0; width:100%; height:100%; min-width:0; margin:0;
+  opacity:0; cursor:pointer; -webkit-appearance:none; appearance:none;
+}
+.date-picker:focus-within .date-text{border-color:var(--accent-text)}
+.date-picker:has(input.invalid) .date-text{border-color:var(--negative)}
 
 /* Where the browser supports a customisable select (Chrome and Edge), desktop gets
    a short scrolling list instead of the OS menu, which runs the full height of the
@@ -225,16 +241,17 @@ input.invalid{border-color:var(--negative)}
 .toggle button.selected{background:var(--accent); color:var(--on-accent)}
 .toggle button:focus-visible{outline:2px solid var(--accent-text); outline-offset:2px}
 
-.inputs{display:grid; gap:13px 15px; grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Inputs align to the bottom of their row at every width, so a label that wraps
+   on a narrow phone doesn't push its input below its neighbour's. */
+.inputs{display:grid; gap:13px 15px; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:end}
 @media(min-width:620px){ .inputs{grid-template-columns:repeat(3,minmax(0,1fr))} }
-/* All seven on one row; the date field gets extra width for its picker icon, and
-   inputs align to the bottom so labels that wrap don't stagger them. */
+/* All seven on one row; the date field gets extra width for its longer value. */
 @media(min-width:1060px){
-  .inputs{grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.35fr) minmax(0,1fr); gap:13px 12px; align-items:end}
+  .inputs{grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.35fr) minmax(0,1fr); gap:13px 12px}
 }
 
 /* Ticker spans the row on a phone; expiration and strike share the next. */
-.key-inputs{display:grid; gap:13px 15px; grid-template-columns:repeat(2,minmax(0,1fr))}
+.key-inputs{display:grid; gap:13px 15px; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:end}
 .ticker-field{grid-column:1/-1}
 @media(min-width:620px){
   .key-inputs{grid-template-columns:1.2fr 1fr 1fr}
